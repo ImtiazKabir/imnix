@@ -1,0 +1,145 @@
+{
+  "version": 3,
+  "final_space": true,
+  "transient_prompt": {
+    "template": "❯ ",
+    "background": "transparent",
+    "foreground_templates": [
+      "{{if gt .Code 0}}red{{end}}",
+      "{{if eq .Code 0}}magenta{{end}}"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "template": "[{{ .CurrentDate | date .Format }}]",
+          "foreground": "#E5C07B",
+          "type": "time",
+          "style": "plain",
+          "properties": {
+            "time_format": "15:04"
+          }
+        },
+        {
+          "template": "  {{ .Name }}",
+          "foreground": "#E06C75",
+          "type": "shell",
+          "style": "plain",
+          "properties": {
+            "mapped_shell_names": {
+              "bash": "Bash",
+              "cmd": "Cmd",
+              "powershell": "Shell",
+              "pwsh": "Shell"
+            }
+          }
+        },
+        {
+          "type": "nix-shell",
+          "style": "plain",
+          "foreground": "#61AFEF",
+          "background": "transparent",
+	  "template": "  {{ .Type }}"
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "template": "  {{ .Venv }}",
+          "foreground": "#98C379",
+          "properties": {
+            "display_mode": "context"
+          }
+        },
+        {
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} ",
+          "foreground": "#F3C267",
+          "type": "git",
+          "style": "plain",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#FF9248{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#ff4500{{ end }}",
+            "{{ if gt .Ahead 0 }}#B388FF{{ end }}",
+            "{{ if gt .Behind 0 }}#B388FF{{ end }}"
+          ],
+          "properties": {
+            "branch_max_length": 25,
+            "fetch_stash_count": true,
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "template": " x{{ reason .Code }}",
+          "foreground": "#b8ff75",
+          "type": "status",
+          "style": "plain",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#E06C75{{ end }}"
+          ]
+        },
+        {
+          "template": " {{ .FormattedMs }} ",
+          "foreground": "#b8ff75",
+          "type": "executiontime",
+          "style": "diamond",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#E06C75{{ end }}"
+          ],
+          "properties": {
+            "always_enabled": true,
+            "style": "roundrock"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "template": " {{ .Path }}",
+          "foreground": "#61AFEF",
+          "type": "path",
+          "style": "plain",
+          "properties": {
+            "style": "full"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "template": "!",
+          "foreground": "#E06C75",
+          "type": "root",
+          "style": "plain"
+        },
+        {
+          "template": "❯",
+          "type": "text",
+          "style": "plain",
+          "foreground_templates": [
+            "{{if gt .Code 0}}red{{end}}",
+            "{{if eq .Code 0}}magenta{{end}}"
+          ]
+        }
+      ]
+    }
+  ]
+}
+

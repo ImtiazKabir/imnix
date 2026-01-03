@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# The location where files will be saved
+DIR="$HOME/Pictures/Screenshots"
+mkdir -p "$DIR"
+NAME="$DIR/$(date +%Y%m%d_%H%M%S).png"
+
+# dmenu options
+options="Selection (Save)
+Full (Save)
+Selection (Clipboard)
+Full (Clipboard)"
+
+# Get user choice
+choice=$(echo "$options" | dmenu -i -p "Screenshot:")
+
+case "$choice" in
+    "Selection (Save)")
+        maim -s "$NAME"
+        ;;
+    "Full (Save)")
+        maim "$NAME"
+        ;;
+    "Selection (Clipboard)")
+        maim -s | xclip -selection clipboard -t image/png
+        ;;
+    "Full (Clipboard)")
+        maim | xclip -selection clipboard -t image/png
+        ;;
+esac
